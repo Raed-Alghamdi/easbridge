@@ -19,7 +19,7 @@
 
 # The build stage runs on the machine that builds (BUILDPLATFORM) and cross-compiles for the image's platform
 # (TARGETARCH): an arm64 image is built by a native amd64 Go, not by Go under emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.3@sha256:2920bb124f1a2e12a1d39f0cab756ae0068441ee1da7655dec7f5e374944095b AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
 WORKDIR /src
 # Dependencies first, for layer caching. The vendored go-activesync is a
 # replace target, so it must exist before `go mod download`.
