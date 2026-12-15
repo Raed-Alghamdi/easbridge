@@ -9,9 +9,9 @@
 # Everything the build pulls is pinned by digest (the multi-architecture index), so
 # that a rebuild cannot silently pick up other bytes than the ones that were
 # reviewed: the BuildKit frontend named on the first line (docker/dockerfile 1.27.1),
-# the builder (golang 1.27.3, the Go release the project-local toolchain uses) and the
+# the builder (golang 1.27.5, the Go release the project-local toolchain uses) and the
 # runtime (distroless static-debian12:nonroot). The tag in front of each digest only
-# says what it was when it was pinned (golang 1.27.3 on 2026-11-04, the others on
+# says what it was when it was pinned (golang 1.27.5 on 2026-12-15, the others on
 # 2026-10-09). To update, look up the digest of the new tag
 # (`docker buildx imagetools inspect <image>:<tag>`, or a GET of its manifest at the
 # registry) and change it here in a commit of its own, together with go.mod if the
@@ -19,7 +19,7 @@
 
 # The build stage runs on the machine that builds (BUILDPLATFORM) and cross-compiles for the image's platform
 # (TARGETARCH): an arm64 image is built by a native amd64 Go, not by Go under emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.3@sha256:2920bb124f1a2e12a1d39f0cab756ae0068441ee1da7655dec7f5e374944095b AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build
 WORKDIR /src
 # Dependencies first, for layer caching. The vendored go-activesync is a
 # replace target, so it must exist before `go mod download`.
