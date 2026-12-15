@@ -2,6 +2,34 @@
 
 All notable changes to EASBridge. The format follows Keep a Changelog; versions follow semantic versioning.
 
+## [0.3.2] - 2026-12-15
+
+A rebuild with Go 1.27.5 and `github.com/emersion/go-smtp` 0.25.1. `govulncheck` finds the code of all six flaws below in the 0.3.1
+binary; it finds none in 0.3.2. Behaviour, configuration and the database are unchanged.
+
+### Security
+
+- **`github.com/emersion/go-smtp` 0.25.1** fixes GO-2026-7029 (0.15.0 to 0.25.0): a client that sends one very long line between two
+  `BDAT` commands of a message escapes the line length limit, and the server allocates memory without bound. The client must log in
+  first (EASBridge refuses `MAIL FROM` before `AUTH`), so this needs a valid login, not just access to port 465.
+- **Built with Go 1.27.5**, which fixes five flaws in the standard library (GO-2026-6859 is in 1.27.3 and earlier, the other four in
+  1.27.4 and earlier). We know of no way to trigger any of them in EASBridge, but `govulncheck` finds the code on a path from the bridge:
+  - GO-2026-6859 (fixed in 1.27.4): `net/http` can crash the process when a handler reads a body limited by `http.MaxBytesReader` while it
+    writes the response header. The CardDAV server (port 8443) limits every request body this way, but reads it before it answers.
+  - GO-2026-7038: `encoding/json` can use far more CPU and memory than the input size warrants. EASBridge decodes JSON only from its own
+    database.
+  - GO-2026-7049: a client that uses an `https://` proxy can send a later HTTPS request to the proxy instead of the target. It needs
+    `HTTPS_PROXY` (or `https_proxy`) set to an `https://` URL and a plain `http://` request through it; EASBridge reaches Exchange over
+    https and has no other proxy setting.
+  - GO-2026-7051: a long invalid Unicode host name costs excessive CPU. EASBridge connects only to the configured ActiveSync host and
+    follows redirects only on that host.
+  - GO-2026-7052: `ReverseProxy` can use excessive CPU on a backend that sends very many trailers. EASBridge has no reverse proxy.
+
+### Upgrading
+
+Change the image tag to `0.3.2` and recreate the container. The database schema is still 8 and there is no migration, so going back to
+0.3.1 works as far as the data goes. Do not stay on 0.3.1 or 0.3.0: both contain all six flaws.
+
 ## [0.3.1] - 2026-11-04
 
 A rebuild with Go 1.27.3 and newer dependencies. Behaviour, configuration and the database are unchanged.
