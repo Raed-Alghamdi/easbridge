@@ -14,7 +14,7 @@ The list is the output of `go list -deps ./cmd/easbridge` for the production bui
 | `github.com/emersion/go-imap/v2` | v2.0.0-beta.8 | MIT | Copyright (c) 2013 The Go-IMAP Authors; Copyright (c) 2016 Proton Technologies AG; Copyright (c) 2023 Simon Ser |
 | `github.com/emersion/go-message` | v0.18.2 | MIT | Copyright (c) 2016 emersion |
 | `github.com/emersion/go-sasl` | v0.0.0-20241020182733-b788ff22d5a6 | MIT | Copyright (c) 2016 emersion |
-| `github.com/emersion/go-smtp` | v0.25.0 | MIT | Copyright (c) 2010 The Go Authors; Copyright (c) 2014 Gleez Technologies; Copyright (c) 2016 emersion |
+| `github.com/emersion/go-smtp` | v0.25.1 | MIT | Copyright (c) 2010 The Go Authors; Copyright (c) 2014 Gleez Technologies; Copyright (c) 2016 emersion |
 | `github.com/google/uuid` | v1.6.0 | BSD-3-Clause | Copyright (c) 2009,2014 Google Inc. All rights reserved. |
 | `github.com/hstern/go-activesync` | v1.1.0 (vendored, patched) | MIT | Copyright (c) 2026 Henry Stern |
 | `github.com/remyoudompheng/bigfft` | v0.0.0-20230129092748-24d4a6f8daec | BSD-3-Clause | Copyright (c) 2012 The Go Authors. All rights reserved. |
@@ -162,7 +162,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### github.com/emersion/go-smtp v0.25.0
+### github.com/emersion/go-smtp v0.25.1
 
 ```
 The MIT License (MIT)
