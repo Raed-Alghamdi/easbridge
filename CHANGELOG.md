@@ -25,6 +25,11 @@ binary; it finds none in 0.3.2. Behaviour, configuration and the database are un
     follows redirects only on that host.
   - GO-2026-7052: `ReverseProxy` can use excessive CPU on a backend that sends very many trailers. EASBridge has no reverse proxy.
 
+### Changed
+
+- `go.mod` names the Go toolchain (1.27.5), so the CI checks run with the same Go release that builds the image. Building with another
+  Go 1.27 release still works.
+
 ### Upgrading
 
 Change the image tag to `0.3.2` and recreate the container. The database schema is still 8 and there is no migration, so going back to
